@@ -49,4 +49,4 @@ This page maps the repository so new contributors can locate modules quickly wit
 
 ## 3. Recommended First Contributions
 
-Check open issues labeled [`good first issue`](https://github.com/Ralle1976/privateshot-studio/labels/good%20first%20issue) and read [`CONTRIBUTING.md`](https://github.com/Ralle1976/privateshot-studio/blob/main/CONTRIBUTING.md) (DCO `git commit -s` required).
+Check open issues labeled [`good first issue`](https://github.com/Ralle1976/privateshot-studio/labels/good%20first%20issue) and read [`CONTRIBUTING.md`](Contributing) (DCO `git commit -s` required).

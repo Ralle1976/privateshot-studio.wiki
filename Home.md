@@ -5,7 +5,7 @@ Welcome to the technical documentation for **PrivateShot Studio (`v3.1.0`)** —
 **Quick navigation:**
 - **Deutsch / German User Guide:** [Anleitung-Deutsch](Anleitung-Deutsch)
 - **For Contributors:** [Architecture-and-Code-Map](Architecture-and-Code-Map)
-- **Release gate & checklist:** [RELEASE-CHECKLIST](https://github.com/Ralle1976/privateshot-studio/blob/main/RELEASE-CHECKLIST.md) — GO/NO-GO before a public tag
+- **Release gate & checklist:** [RELEASE-CHECKLIST](Release-Checklist) — GO/NO-GO before a public tag
 - **For Security Auditors & GDPR Admins:** [Security-and-GDPR-Verification](Security-and-GDPR-Verification)
 - **Optional External LLM & Team Knowledge Packs:** [Optional-LFM3-and-Knowledge-Hub](Optional-LFM3-and-Knowledge-Hub)
 
