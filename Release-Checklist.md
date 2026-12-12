@@ -1,7 +1,7 @@
 # Release checklist - PrivateShot Studio
 
 The compact gate before a public tag. Everything in it is mechanical: run the
-gate, read the verdict, then do the human steps at the end.
+gate, read the verdict, then complete the maintainer release steps at the end.
 
 ```bash
 python scripts/release_readiness.py          # full gate incl. the native self-tests
@@ -39,13 +39,13 @@ initial release commit and predates three privacy fixes:
 
 The gate reports this under **Public release tags** as a warning: a published
 tag cannot be un-published, so the obligation is to name it in the release
-notes. The blocking check is **Release candidate**: the commit you are about to
-tag must carry all three fixes, and it does as soon as the reviewed branch is
-merged.
+notes. (`v3.1.0` and later tags ship all three fixes; `v3.0.0` does not.)
+The blocking check is **Release candidate**: every new commit you are about to
+tag must continue carrying all required privacy fixes.
 
-## Human steps (the agent does not perform these)
+## Maintainer Release Steps
 
-1. Merge the reviewed branch into `main` after the owner approval.
+1. Merge the reviewed branch into `main` after maintainer approval.
 2. Build and verify on the release machine:
    ```bash
    python scripts/fetch_models.py
@@ -56,12 +56,12 @@ merged.
    ```
 3. Tag the **merged** commit (not the branch tip):
    ```bash
-   git tag -a v3.1.0 -m "PrivateShot Studio v3.1.0"
-   git push origin v3.1.0
+   git tag -a v<version> -m "PrivateShot Studio v<version>"
+   git push origin v<version>
    ```
 4. Publish the release with the signed `PrivateShot.exe` and
-   `PrivateShot-Setup.exe` as assets, and note in the release text that
-   `v3.0.0` predates the export doubt gate, the ink growth fix and the IP
+   `PrivateShot-Setup.exe` as assets, and keep the advisory in release notes
+   that `v3.0.0` predates the export doubt gate, the ink growth fix, and the IP
    protection layer.
 5. Update `CHANGELOG.md`: rename the `[Unreleased]` section to the released
    version, and start a fresh `[Unreleased]` section.

@@ -2,10 +2,10 @@
 
 [![CI & Firewall Gate](https://github.com/Ralle1976/privateshot-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/Ralle1976/privateshot-studio/actions/workflows/ci.yml)
 [![Release v3.1.0](https://img.shields.io/github/v/release/Ralle1976/privateshot-studio)](https://github.com/Ralle1976/privateshot-studio/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/Ralle1976/privateshot-studio/blob/main/LICENSE)
 [![Network DLLs: 0](https://img.shields.io/badge/PE%20IAT%20Network%20DLLs-0-brightgreen.svg)](Architecture-and-Code-Map)
 
-**English** | **`Deutsch (Kurzanleitung & Nutzer-Doku)` (README.de)** | **`Documentation & Code Map` (Home)** | **[Download v3.1.0](https://github.com/Ralle1976/privateshot-studio/releases/latest)**
+**English** | **[Deutsch (Anleitung)](Anleitung-Deutsch)** | **[Wiki Home](Home)** | **[Download v3.1.0](https://github.com/Ralle1976/privateshot-studio/releases/latest)**
 
 **Offline-first, RAM-only Windows PII redaction and screenshot annotation studio — built in native C++17 + ONNX Runtime (`CPUExecutionProvider`) with zero linked network DLLs.**
 
@@ -17,11 +17,11 @@ PrivateShot captures screenshots strictly in volatile RAM, detects personal data
 
 | Dark Studio — 4-Zone UI, Redactions & Vector Annotations | HSV/Hex Color Picker & Live 9×9 Pipette Loupe |
 |---|---|
-| ![PrivateShot v3.0 Dark Studio](docs/screenshots/privateshot_v3_studio_dark.png) | ![PrivateShot v3.0 Pipette and Color Picker](docs/screenshots/privateshot_v3_pipette_colorpicker.png) |
+| ![PrivateShot v3.0 Dark Studio](https://raw.githubusercontent.com/Ralle1976/privateshot-studio/main/docs/screenshots/privateshot_v3_studio_dark.png) | ![PrivateShot v3.0 Pipette and Color Picker](https://raw.githubusercontent.com/Ralle1976/privateshot-studio/main/docs/screenshots/privateshot_v3_pipette_colorpicker.png) |
 
 | Light Studio — Smart-Fill & Layer Inspector | System-1 24D AI & Zero-PII Knowledge Hub (`F8`) |
 |---|---|
-| ![PrivateShot v3.0 Light Studio](docs/screenshots/privateshot_v3_studio_light.png) | ![PrivateShot v3.0 Knowledge Hub](docs/screenshots/privateshot_v3_knowledge_hub.png) |
+| ![PrivateShot v3.0 Light Studio](https://raw.githubusercontent.com/Ralle1976/privateshot-studio/main/docs/screenshots/privateshot_v3_studio_light.png) | ![PrivateShot v3.0 Knowledge Hub](https://raw.githubusercontent.com/Ralle1976/privateshot-studio/main/docs/screenshots/privateshot_v3_knowledge_hub.png) |
 
 ---
 
@@ -164,7 +164,7 @@ python package_portable.py
 
 ### Public Showcase Screenshots
 
-The four screenshots in [`docs/screenshots/`](docs/screenshots/) are rendered by the
+The four screenshots in [`docs/screenshots/`](https://github.com/Ralle1976/privateshot-studio/tree/main/docs/screenshots) are rendered by the
 shipped binary itself, so they can drift away from the product. The gate compares
 them byte for byte with what the current build renders:
 
@@ -181,12 +181,12 @@ proves that the renderer still produces all four PNGs in the documented size.
 
 ## License, Documentation & Contributing
 
-Source code is licensed under the [**MIT License**](LICENSE). Third-party model weights and runtime libraries are documented in ``THIRD_PARTY_NOTICES.md`` (THIRD_PARTY_NOTICES) and ``models/README.md`` (README).
+Source code is licensed under the [**MIT License**](https://github.com/Ralle1976/privateshot-studio/blob/main/LICENSE). Third-party model weights and runtime libraries are documented in the repository's `THIRD_PARTY_NOTICES.md` and `models/README.md`.
 
-- `**README.de.md**` (README.de) — Deutsche Kurzanleitung für Anwender & Datenschutzbeauftragte
-- `**Documentation & Wiki Sources (`docs/wiki/`)**` (Home) — Architecture map, GDPR verification commands, optional LFM-3 setup, German user guide
-- ``ARCHITECTURE_NOTE.md`` (ARCHITECTURE_NOTE) — Native C++17 architecture, RAM zeroization, IPC security model
-- ``BENCHMARK_REPORT.md`` (BENCHMARK_REPORT) — Synthetic benchmark methodology & honest limitations
-- ``CONTRIBUTING.md`` (CONTRIBUTING) — DCO (`git commit -s`), PR rules, and local verification gates
-- ``SECURITY.md`` (SECURITY) — Security reporting and threat model
-- ``ROADMAP.md`` (ROADMAP) — Shipped milestones and upcoming scope
+- **[Anleitung (Deutsch)](Anleitung-Deutsch)** — Deutsche Kurzanleitung für Anwender & Datenschutzbeauftragte
+- **[Wiki Home](Home)** & **[Architecture & Code Map](Architecture-and-Code-Map)** — Architecture map, modules, and hard invariants
+- **[Security & GDPR Verification](Security-and-GDPR-Verification)** — Offline PE IAT checks, firewall gates, RAM zeroization, and opt-in IP protection
+- **[Optional LFM-3 & Knowledge Hub](Optional-LFM3-and-Knowledge-Hub)** — Optional multimodal DeepScan setup and Zero-PII Knowledge Packs
+- **[Release Checklist](Release-Checklist)** — Mechanical pre-tag release gate (`release_readiness.py`)
+- **[Contributing & DCO](Contributing)** — DCO (`git commit -s`), PR rules, and local verification gates
+- Additional root documents in the repository: `ARCHITECTURE_NOTE.md`, `BENCHMARK_REPORT.md`, `SECURITY.md`, `ROADMAP.md`, and `CHANGELOG.md`.

@@ -27,14 +27,18 @@ try {
 
 This exact check runs automatically on every commit in GitHub Actions (`.github/workflows/ci.yml`).
 
-## 3. Verify Pixel-Level Burn-Before-Annotate Order
+## 3. Verify Pixel-Level Burn-Before-Annotate Order & Export Gates
 
 ```powershell
 .\PrivateShot.exe --test-v2-workflow
 .\PrivateShot.exe --test-v3-annotations
+.\PrivateShot.exe --test-export-policy
+.\PrivateShot.exe --test-ink-growth
+.\PrivateShot.exe --test-file-guard
+.\PrivateShot.exe --test-diag-pipe
 ```
 
-`--test-v3-annotations` executes 70 assertions including a byte-for-byte proof that overlapping highlighters, flood-fills, arrows, and crops are always composited **after** `Blackout`, `Pixelate`, `Blur`, or `SmartFill` have irreversibly overwritten the underlying PII pixels.
+`--test-v3-annotations` executes 70 assertions including a byte-for-byte proof that overlapping highlighters, flood-fills, arrows, and crops are always composited **after** `Blackout`, `Pixelate`, `Blur`, or `SmartFill` have irreversibly overwritten the underlying PII pixels. `--test-export-policy` verifies the shared open-doubt (`▲ REVIEW`) gate across save, quick-save, clipboard, and File Guard, and `--test-ink-growth` verifies bounding-box expansion over attached glyph strokes (such as trailing punctuation).
 
 ## 4. Verify Zero-PII Knowledge Storage & Portable Footprint
 

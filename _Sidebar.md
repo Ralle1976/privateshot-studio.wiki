@@ -1,14 +1,15 @@
 **PrivateShot Studio Wiki**
 
-- [[Home]]
-- [[Overview-and-Features|Overview & Full Features]]
-- [[Anleitung-Deutsch|Anleitung (Deutsch)]]
-- [[Architecture-and-Code-Map|Architecture & Code Map]]
-- [[Security-and-GDPR-Verification|Security & GDPR Verification]]
-- [[Optional-LFM3-and-Knowledge-Hub|Optional LFM-3 & Knowledge Hub]]
-- [[Release-Checklist|Release Gate & Checklist]]
-- [[Contributing|Contributing & DCO]]
+- [Home](Home)
+- [Overview & Full Features](Overview-and-Features)
+- [Anleitung (Deutsch)](Anleitung-Deutsch)
+- [Architecture & Code Map](Architecture-and-Code-Map)
+- [Security & GDPR Verification](Security-and-GDPR-Verification)
+- [Optional LFM-3 & Knowledge Hub](Optional-LFM3-and-Knowledge-Hub)
+- [Release Gate & Checklist](Release-Checklist)
+- [Contributing & DCO](Contributing)
 
 **Project Links**
+- [Repository](https://github.com/Ralle1976/privateshot-studio)
 - [Releases](https://github.com/Ralle1976/privateshot-studio/releases)
 - [Issues](https://github.com/Ralle1976/privateshot-studio/issues)

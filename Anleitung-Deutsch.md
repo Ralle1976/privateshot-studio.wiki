@@ -2,7 +2,7 @@
 
 Diese Seite richtet sich an deutschsprachige Anwenderinnen, IT-Administratoren und Datenschutzbeauftragte, die **PrivateShot Studio (`v3.1.0`)** ohne Programmierkenntnisse sicher im Alltag nutzen möchten.
 
-> **Hinweis:** Quellcode, Issues und Pull Requests sind bewusst auf Englisch ([Home](Home), [Architecture-and-Code-Map](Architecture-and-Code-Map)).
+> **Hinweis:** Quellcode, Issues und Pull Requests sind bewusst auf Englisch ([Home](Home), [Architecture & Code Map](Architecture-and-Code-Map), [Sicherheit & DSGVO-Nachweis](Security-and-GDPR-Verification)).
 
 ---
 
@@ -49,6 +49,7 @@ Diese Seite richtet sich an deutschsprachige Anwenderinnen, IT-Administratoren u
 ## 3. Datei-Wächter (`F9`) & Lokales Lernen (`F5` / `F8`)
 
 - **Datei-Wächter (`F9`):** Überwacht lokale Ordner auf Bilder, PDFs (max. 50 Seiten, Export als abgeflachtes Bild-PDF ohne versteckte Textschicht), Outlook-`.msg` und `.eml`. Standardmäßig bleibt die Originaldatei unverändert (`<Name>_geschwaerzt.*`).
+- **Schutz-Ebenen (`F4`) & Design/Barrierefreiheit (`F6`):** Über `F4` lassen sich die 6 Standard-Schutz-Ebenen sowie die opt-in-fähige 7. Ebene für IPv4/IPv6-Adressen (`IP_ADDRESS`) einzeln schalten; `F6` wechselt zwischen Hell-/Dunkel-Design und 5 Farbenblindheits-Profilen.
 - **Muster lernen (`F5`):** Wenn du fehlende Namen markierst oder Fehlalarme freigibst, lernt System-1 lokal dazu — ohne jemals Klartext-Namen zu speichern.
 - **Zero-PII Wissens-Hub (`F8`):** Im Dialog *„Tasten & KI“* kannst du deinen rein numerischen Lernstand (0 Namen, 0 Hashes) per 1 Klick als `.json` exportieren und auf anderen Arbeitsplätzen wieder einspielen.
 
