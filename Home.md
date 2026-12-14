@@ -1,36 +1,32 @@
 # PrivateShot Studio Wiki
 
-Welcome to the technical documentation for **PrivateShot Studio (`v3.1.0`)** — an offline-first, RAM-only Windows PII redaction and screenshot annotation studio in native C++17 + ONNX Runtime (`CPUExecutionProvider`).
+Willkommen zur technischen und anwendungsorientierten Dokumentation von **PrivateShot Studio** (`v3.1.0` veröffentlicht; Entwicklungsstand `main` inklusive Waves 16–20 und opt-in `IP_ADDRESS`-Schutzebene) — einer offline-fähigen Windows-Anwendung (C++17 + ONNX Runtime `CPUExecutionProvider`) zur automatischen DSGVO-Schwärzung und Screenshot-Annotation direkt im Arbeitsspeicher.
 
-## Quick Navigation
+> **Sprach-Hinweis:** Dieses Wiki erklärt Benutzeroberfläche, Werkzeuge, Einstellungen und Prüf-Gates auf Deutsch (mit englischen Entwickler-Kapiteln für Contributors und Security-Audits). Quellcode, Issues und Pull Requests im Repository sind auf Englisch.
 
-- **Full Feature Tour & Screenshots:** [Overview & Full Features](Overview-and-Features)
-- **Deutsch / German User Guide:** [Anleitung (Deutsch)](Anleitung-Deutsch)
-- **For Contributors (Code Map):** [Architecture & Code Map](Architecture-and-Code-Map)
-- **Contribution Rules & DCO:** [Contributing & DCO](Contributing)
-- **Security Auditors & GDPR Admins:** [Security & GDPR Verification](Security-and-GDPR-Verification)
-- **Optional External LLM & Knowledge Packs:** [Optional LFM-3 & Knowledge Hub](Optional-LFM3-and-Knowledge-Hub)
-- **Release Gate & Checklist:** [Release Checklist](Release-Checklist) — GO/NO-GO checks before a public tag
+---
 
-## Quick Start
+## Navigation
 
-- **End Users (Windows 10/11 x64):** Download `PrivateShot-Studio-v3.1.0-Setup.exe` or `PrivateShot-Studio-v3.1.0-Portable-win64.zip` from [Releases](https://github.com/Ralle1976/privateshot-studio/releases/latest) and verify against `SHA256SUMS.txt`.
-- **Build & Verify from Source (MSVC C++17 + Python 3.12+):**
-  ```powershell
-  python -m pip install -r requirements-dev.txt
-  python scripts/fetch_models.py
-  python build_native.py
-  python benchmarks/build_bench.py
-  python -m pytest tests/ -v
-  ```
-
-## What Makes PrivateShot Different
-
-| Property | Implementation | How to Verify |
+| Bereich | Seite | Zielgruppe |
 |---|---|---|
-| **0 Network DLLs** | `PrivateShot.exe` links no `ws2_32.dll`, `wininet.dll`, `winhttp.dll`, or `mswsock.dll` | `PrivateShot.exe --inspect-resources` & CI Windows Firewall Outbound Block |
-| **RAM-only Capture** | Raw BGRA buffers never touch `%TEMP%` or disk; `RtlSecureZeroMemory` + `0x00` byte verification after export/wipe | `PrivateShot.exe --self-test out.png` |
-| **Burn -> Annotate -> Crop** | DSGVO redactions burn irreversibly into pixels before vector arrows, text, or flood-fills composite on top | `PrivateShot.exe --test-v3-annotations` (`70/70` checks) |
-| **Shared Doubt Gate** | All four export paths (save, quick-save, clipboard, File Guard) enforce `ResolveExportDoubts` on yellow `▲ REVIEW` boxes | `PrivateShot.exe --test-export-policy` |
-| **Zero-PII Learning** | Layer A (DPAPI HMAC hashes) stays machine-bound; Layer B (24D weights + `\d` shape rules) transfers safely | `PrivateShot.exe --test-knowledge-pack` |
-| **No LLM Required** | Core offline stack (`Windows.Media.Ocr` + DistilBERT INT8 + Layout MLP + 24D System-1) runs standalone | `benchmarks/train_seed_knowledge.py` (`96.8 %` cold-start recall on its held-out synthetic split) |
+| **Praxis-Einstieg** | [[Anleitung-Deutsch]] | Installation, 4 Aufnahmewege, 30-Sekunden-Ablauf, Export-Gate, Datei-Wächter |
+| **Oberfläche & Tools** | [[Oberflaeche-und-Werkzeuge]] | 4-Zonen-Studio-UI, alle 11 Werkzeuge, Farbenblindheits-Profile, Pan & Zoom |
+| **Einstellungen & Schutz** | [[Einstellungen-und-Schutzebenen]] | 6+1 Schutzebenen (`F4`), Opt-in IP-Layer, Hotkeys, `privateshot_ui.cfg`, Portable-Modus |
+| **Sicherheit & DSGVO** | [[Security-and-GDPR-Verification]] | Prüfbare Offline- & RAM-Only-Garantien, PE-IAT-Check, Export-Reread-Gate, Grenzen (T6) |
+| **Wissens-Hub & LFM-3** | [[Optional-LFM3-and-Knowledge-Hub]] | Zero-PII Knowledge Hub (`F8`), `v3 -> v4` (24D), optionaler lokaler Tiefenscan |
+| **Architektur & Code** | [[Architecture-and-Code-Map]] | Native C++17-Module nach dem App-Shell-Split (Wave 18), Invarianten, offene Umbauten |
+| **Release & Gates** | [[Release-und-Pruefgates]] | `release_readiness.py`, `check_showcase_freshness.py`, ClearType-Korpus & Tag-Hinweise |
+
+---
+
+## Überprüfbare Kern-Eigenschaften
+
+| Eigenschaft | Technische Umsetzung | Direkt prüfbarer Nachweis |
+|---|---|---|
+| **0 Netzwerk-DLLs** | `PrivateShot.exe` linkt weder `ws2_32.dll`, `wininet.dll`, `winhttp.dll`, `mswsock.dll` noch `dnsapi.dll` | `PrivateShot.exe --inspect-resources` & CI Windows Outbound Firewall Block |
+| **RAM-only Verarbeitung** | Roh-BGRA-Puffer berühren kein `%TEMP%`; `RtlSecureZeroMemory` + `0x00`-Prüfung nach Export/Wipe | `PrivateShot.exe --self-test out.png` |
+| **Burn → Annotate → Crop** | Schwärzung brennt zuerst unumkehrbar in die Pixel; Vektorpfeile, Text und Zuschnitt folgen danach | `PrivateShot.exe --test-v3-annotations` (`70/70` Assertions) |
+| **Einheitliches Export-Gate** | Alle 4 Exportwege (`F10`, `F11`, Speichern, Datei-Wächter) fragen bei offenen gelben `▲ REVIEW`-Boxen | `ResolveExportDoubts` + `PrivateShot.exe --test-export-policy` |
+| **Zero-PII Lernen (`F8`)** | Layer A (DPAPI-geschlüsselte HMAC-Hashes) bleibt lokal; Layer B (24D-Gewichte + `\d`-Formregeln) ist portabel | `PrivateShot.exe --test-knowledge-pack` |
+| **Kein externes LLM nötig** | Embedded Stack (`Windows.Media.Ocr` + DistilBERT INT8 + Layout-MLP + 24D System-1 + ONNX-Fallback) läuft eigenständig | `benchmarks/train_seed_knowledge.py` (`96.8 %` Cold-Start-Recall auf synthetischem Split) |
