@@ -10,8 +10,8 @@
 - [[Release & Prüfgates|Release-und-Pruefgates]]
 
 **Repository & Downloads**
-- [README (EN)](https://github.com/Ralle1976/privateshot-studio/blob/main/README.md)
-- [README (DE)](https://github.com/Ralle1976/privateshot-studio/blob/main/README.de.md)
+- [Repository & README (EN)](https://github.com/Ralle1976/privateshot-studio#privateshot-studio)
+- [Contributing (Wiki)](Contributing)
 - [Releases](https://github.com/Ralle1976/privateshot-studio/releases)
 - [Issues](https://github.com/Ralle1976/privateshot-studio/issues)
 - [Discussions](https://github.com/Ralle1976/privateshot-studio/discussions)

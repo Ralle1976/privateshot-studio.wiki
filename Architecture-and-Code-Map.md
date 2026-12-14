@@ -77,4 +77,4 @@ Since Wave 18 (`99321b0`), the Win32 shell is split across `main_win32.cpp` (~51
 - **IP-Layer P2 Follow-ups:** Token joining across whitespace/line breaks and second-pass crop re-reading for the opt-in IP detector (`13/18` / `8/18` in current proof scene).
 - **Large-Font & `ß` OCR Handling (`S16`, `S28`):** Remaining incomplete corpus items stem from large-font frontend splitting and uppercase `ß` behavior rather than the blur engine.
 
-See [`CONTRIBUTING.md`](https://github.com/Ralle1976/privateshot-studio/blob/main/CONTRIBUTING.md) (`git commit -s` DCO required) and open [`good first issue`](https://github.com/Ralle1976/privateshot-studio/labels/good%20first%20issue) tickets before opening a PR.
+See [[Contributing|Contributing]] (`git commit -s` DCO required) and open [`good first issue`](https://github.com/Ralle1976/privateshot-studio/labels/good%20first%20issue) tickets before opening a PR.
