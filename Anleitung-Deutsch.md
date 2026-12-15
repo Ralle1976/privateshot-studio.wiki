@@ -3,8 +3,8 @@
 Diese Seite begleitet Anwenderinnen, IT-Teams und Datenschutzbeauftragte von der Installation bis zum sicheren Export — abgestimmt auf den aktuellen Code-Stand (Release `v3.1.0` plus Waves 16–20 und opt-in IP-Schutzebene auf `main`).
 
 > **Weiterführende Detailseiten:**
-> - Alle Buttons, Zonen & 11 Zeichenwerkzeuge: [[Oberflaeche-und-Werkzeuge]]
-> - Alle Menüs, 6+1 Schutzebenen (`F4`), Hotkeys & `privateshot_ui.cfg`: [[Einstellungen-und-Schutzebenen]]
+> - Alle Buttons, Zonen & 11 Zeichenwerkzeuge: [Oberflaeche-und-Werkzeuge](Oberflaeche-und-Werkzeuge)
+> - Alle Menüs, 6+1 Schutzebenen (`F4`), Hotkeys & `privateshot_ui.cfg`: [Einstellungen-und-Schutzebenen](Einstellungen-und-Schutzebenen)
 
 ---
 
@@ -69,4 +69,4 @@ Du kannst jedes Bild über einen der vier integrierten Wege direkt in den Arbeit
 
 - **Datei-Wächter (`F9`):** Prüft lokale Ordner auf Bilder, PDFs (max. 50 Seiten; Export als abgeflachtes Bild-PDF ohne versteckte Textschicht), Outlook-`.msg` und `.eml`. Standardmäßig schreibt der Wächter eine sichere Kopie (`<Name>_geschwaerzt.*`) und lässt das Original unangetastet; direktes Ersetzen ist opt-in.
 - **Muster lernen (`F5` / `Strg+L`):** Korrekturen am aktuellen Bild (manuelle Masken oder Freigaben) fließen rein lokal in 64-Bit-DPAPI-HMAC-Hashes und 24D-System-1-Gewichte ein — null Klartext-Namen auf der Festplatte.
-- **Zero-PII Wissens-Hub (`F8`):** Exportiert/importiert ausschließlich anonyme numerische 24D-Gewichte und `\d`-Formregeln als `.json` fürs Team. Details in [[Optional-LFM3-and-Knowledge-Hub]].
+- **Zero-PII Wissens-Hub (`F8`):** Exportiert/importiert ausschließlich anonyme numerische 24D-Gewichte und `\d`-Formregeln als `.json` fürs Team. Details in [Optional-LFM3-and-Knowledge-Hub](Optional-LFM3-and-Knowledge-Hub).
